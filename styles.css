@@ -38,7 +38,8 @@ em{font-style:normal;font-weight:inherit;color:var(--ac)}
 
 /* CURSOR */
 .cursor{position:fixed;inset:0 auto auto 0;z-index:90;pointer-events:none;display:none}
-@media (hover:hover) and (pointer:fine){.cursor{display:block}body,a,button{cursor:none}}
+html.has-cursor .cursor{display:block}
+html.has-cursor body,html.has-cursor a,html.has-cursor button{cursor:none}
 .cursor-dot,.cursor-ring{position:fixed;left:0;top:0;border-radius:50%;translate:-50% -50%}
 .cursor-dot{width:6px;height:6px;background:var(--ac)}
 .cursor-ring{width:36px;height:36px;border:1px solid color-mix(in srgb,var(--fg) 35%,transparent);display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),background .35s,border-color .35s}
@@ -254,12 +255,14 @@ em{font-style:normal;font-weight:inherit;color:var(--ac)}
 @media (max-width:560px){.rv{grid-template-columns:minmax(0,1fr)}}
 
 /* PROCESS */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative;padding-top:40px}
-.steps-line{position:absolute;left:0;right:0;top:0;height:1px;background:var(--ln)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.steps-line{display:none}
 .steps-line i{display:block;height:100%;background:var(--ac);transform-origin:0 50%;transform:scaleX(0)}
-.step .dot{width:12px;height:12px;border-radius:50%;background:var(--bg);border:1px solid var(--ac);position:absolute;top:-6px;transition:background .4s}
-.step{position:relative}
-.step.on .dot{background:var(--ac)}
+.step .dot{width:12px;height:12px;border-radius:50%;background:var(--bg);border:1px solid var(--ac);position:absolute;left:0;top:-6.5px;transition:background .4s,transform .4s var(--ease)}
+.step::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--ac);transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--ease)}
+.step{position:relative;border-top:1px solid var(--ln);padding-top:32px}
+.step.on .dot{background:var(--ac);transform:scale(1.15)}
+.step.on::before{transform:scaleX(1)}
 .step h3{font:600 clamp(24px,2.2vw,30px)/1.15 var(--serif);letter-spacing:-.02em;margin:0 0 12px}
 .step p{color:var(--mu);margin:0;font-size:15px}
 .step small{display:block;font-size:13px;color:var(--ac);margin-bottom:10px}

@@ -240,7 +240,8 @@ const onScroll = () => {
 addEventListener('scroll', onScroll, { passive: true });
 
 /* ---------- CURSOR ---------- */
-if (fine && !reduce) {
+if (fine) {
+  document.documentElement.classList.add('has-cursor');
   const cur = $('#cursor'), dot = $('.cursor-dot'), ring = $('.cursor-ring'), lab = $('#cursorLabel');
   let mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my;
   addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px,${my}px)`; });
