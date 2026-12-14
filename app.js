@@ -16,6 +16,11 @@ const PROJECTS = [
     label:'Comercio electrónico · Cloudflare', year:'2026',
     img:'assets/img/deux-home.jpg', chip:'deuxshop · sitio en vivo',
     live:'https://deux-shop-prueba.deuxshop.workers.dev',
+    scene:{ img:'assets/img/deux-full.jpg', url:'deux-shop-prueba.deuxshop.workers.dev', notes:[
+      ['Portada','Campañas a pantalla completa y acceso directo al catálogo.'],
+      ['Destacados','Precio en dólares y en bolívares, calculado al momento.'],
+      ['Categorías','Camisas, pantalones, chemise y suéteres, cada uno con su colección.'],
+      ['Recién llegados','Lo nuevo aparece solo, sin tocar código.'] ] },
     problem:'Una marca de ropa que vendía por Instagram y WhatsApp: pedidos perdidos entre chats, tallas confundidas y ningún control real del inventario.',
     problem2:'Cada venta dependía de que alguien respondiera a tiempo y anotara bien talla, color y cantidad.',
     solution:'Una tienda en línea rápida, pensada para el teléfono, donde el cliente elige talla y color y el pedido le llega al dueño por WhatsApp, ya ordenado y listo para cobrar.',
@@ -160,6 +165,17 @@ const demoHTML = {
     <div class="rv-score" id="rvScore"><b id="rvPts">0</b><span id="rvTime">Tiempo 00:00</span></div></div></div>`
 };
 
+const sceneHTML = p => `
+  <div class="scene" data-scene>
+    <div class="scene-stage">
+      <div class="scene-frame">
+        <div class="scene-bar"><i></i><i></i><i></i><span>${esc(p.scene.url)}</span></div>
+        <div class="scene-view"><img class="scene-long" src="${p.scene.img}" alt="Página completa de ${esc(p.name)}"></div>
+      </div>
+      <ol class="scene-notes">${p.scene.notes.map(([h,t],i) => `<li${i ? '' : ' class="on"'}><span class="scene-fill"><i></i></span><b>${esc(h)}</b><p>${esc(t)}</p></li>`).join('')}</ol>
+    </div>
+  </div>`;
+
 $('#projects').innerHTML = PROJECTS.map((p, i) => `
 <section class="proj" id="${p.id}" data-i="${i}" aria-labelledby="t-${p.id}">
   <div class="proj-head">
@@ -171,10 +187,10 @@ $('#projects').innerHTML = PROJECTS.map((p, i) => `
       ${p.live ? `<a class="btn btn-solid magnetic" href="${p.live}" target="_blank" rel="noopener" data-cursor="Abrir">Ver en vivo ↗</a>` : ''}
     </div>
   </div>
-  <figure class="proj-hero" ${p.live ? 'data-cursor="En vivo"' : ''}>
+  ${p.scene ? sceneHTML(p) : `<figure class="proj-hero" ${p.live ? 'data-cursor="En vivo"' : ''}>
     <img src="${p.img}" alt="Captura de ${esc(p.name)}" loading="lazy" onerror="this.closest('figure').remove()">
     <figcaption class="chip">${esc(p.chip)}</figcaption>
-  </figure>
+  </figure>`}
   <div class="proj-grid">
     <div class="ps reveal-up"><h3>El problema</h3><p>${esc(p.problem)}</p><p>${esc(p.problem2)}</p></div>
     <div class="ps reveal-up"><h3>La solución</h3><p>${esc(p.solution)}</p><p>${esc(p.solution2)}</p></div>
@@ -414,6 +430,26 @@ if (hasGsap && !reduce) {
   revealAll();
   $$('.step').forEach(s => s.classList.add('on'));
   const sl = $('#stepsLine'); if (sl) sl.style.transform = 'none';
+}
+
+/* ---------- ESCENA DE SCROLL (va ligada al scroll del usuario, por eso corre siempre) ---------- */
+if (hasGsap) {
+  gsap.registerPlugin(ScrollTrigger);
+  $$('[data-scene]').forEach(sc => {
+    const frame = $('.scene-frame', sc), view = $('.scene-view', sc), img = $('.scene-long', sc), notes = $$('.scene-notes li', sc), n = notes.length;
+    sc.classList.add('is-anim');
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+      trigger: sc, start: 'top top', end: () => '+=' + innerHeight * 3.2, pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 1,
+      onUpdate: st => {
+        const q = gsap.utils.clamp(0, 1, (st.progress - .22) / .78);
+        const cur = Math.min(n - 1, Math.floor(q * n));
+        notes.forEach((li, i) => { li.classList.toggle('on', i === cur); li.style.setProperty('--f', gsap.utils.clamp(0, 1, q * n - i)); });
+      } } });
+    tl.fromTo(frame, { scale: .62, rotateX: 24, yPercent: 14, borderRadius: 32 }, { scale: 1, rotateX: 0, yPercent: 0, borderRadius: 16, duration: .22, ease: 'power2.out' })
+      .fromTo($('.scene-notes', sc), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .08 }, .12)
+      .to(img, { y: () => -(img.offsetHeight - view.offsetHeight), duration: .78 }, .22);
+    img.complete ? ScrollTrigger.refresh() : img.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+  });
 }
 
 /* ---------- LOADER + HERO INTRO ---------- */
