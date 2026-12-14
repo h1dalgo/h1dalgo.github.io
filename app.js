@@ -42,6 +42,11 @@ const PROJECTS = [
     label:'Sistema de gestión · Web + IA', year:'2026',
     img:'assets/img/padel-home.jpg', chip:'Página pública de torneos · en vivo',
     live:'https://padel-haus.onrender.com/torneos',
+    scene:{ img:'assets/img/padel-full.jpg', url:'padel-haus.onrender.com', notes:[
+      ['Portada del club','Torneos, inscripción y resultados en vivo, sin crear cuenta.'],
+      ['Cifras en tiempo real','Torneos, parejas inscritas y partidos jugados, salen de la base de datos.'],
+      ['Inscripción en un minuto','Una sola persona inscribe a la pareja desde el teléfono.'],
+      ['Resultados públicos','Cuadros e historial abiertos para que todos sigan el torneo.'] ] },
     problem:'Un club de pádel con 3 pistas que manejaba reservas, pagos y torneos por WhatsApp y a mano: choques de horario, cobros sin registrar y torneos en hojas sueltas.',
     problem2:'Con tarifas distintas según la hora y pagos en dólares y bolívares, cada error costaba dinero.',
     solution:'Un sistema web de gestión donde el personal ve la agenda de las pistas, registra clientes y pagos, cierra caja y organiza torneos completos con su página pública.',
@@ -63,6 +68,11 @@ const PROJECTS = [
     label:'Punto de venta · Tiempo real', year:'2026',
     img:'assets/img/burger-menu.jpg', chip:'Menú del cliente · en vivo',
     live:'https://burger-pos.onrender.com/menu',
+    scene:{ img:'assets/img/resto-full.jpg', url:'burger-pos.onrender.com/menu', notes:[
+      ['Buscador y alérgenos','Busca un plato o filtra sin lácteos, sin gluten o sin picante.'],
+      ['Plato destacado','Foto, ingredientes y botón para agregar en un solo toque.'],
+      ['Carta completa','Cada plato con su precio en dólares y en bolívares.'],
+      ['Bebidas y postres','El pedido se arma en la mesa y llega directo a la cocina.'] ] },
     problem:'En un restaurante con mesas llenas, los pedidos en papel se pierden, la cocina no sabe qué va primero y el cliente espera para pedir… y para pagar.',
     problem2:'El dueño, mientras tanto, no tiene forma de ver ventas ni existencias en el momento.',
     solution:'El cliente escanea el QR de su mesa y pide desde su teléfono, sin instalar nada. El pedido aparece al instante en la pantalla de cocina y en el teléfono del mesero.',
@@ -438,8 +448,11 @@ if (hasGsap) {
   $$('[data-scene]').forEach(sc => {
     const frame = $('.scene-frame', sc), view = $('.scene-view', sc), img = $('.scene-long', sc), notes = $$('.scene-notes li', sc), n = notes.length;
     sc.classList.add('is-anim');
+    const dist = () => innerHeight * 1.2 + gsap.utils.clamp(innerHeight, innerHeight * 2.2, (img.offsetHeight - view.offsetHeight) * .6);
+    const size = () => { sc.style.height = Math.round(innerHeight + dist()) + 'px'; };
+    size(); ScrollTrigger.addEventListener('refreshInit', size);
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
-      trigger: sc, start: 'top top', end: () => '+=' + innerHeight * 3.2, pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 1,
+      trigger: sc, start: 'top top', end: 'bottom bottom', scrub: .8, invalidateOnRefresh: true,
       onUpdate: st => {
         const q = gsap.utils.clamp(0, 1, (st.progress - .22) / .78);
         const cur = Math.min(n - 1, Math.floor(q * n));
