@@ -89,6 +89,32 @@ const PROJECTS = [
     tech:['Next.js 16','React 19','TypeScript','Socket.io','Prisma 7','PostgreSQL','Three.js','Tailwind CSS 4','Cloudinary','Render']
   },
   {
+    id:'nata', name:'Brazada · Natación', type:'Clases y gestión para un instructor',
+    theme:{ bg:'#061F30', fg:'#EAF5F7', mu:'#8FB0BE', ac:'#FFC23D', ln:'#123A52' }, on:'#08304A', solid:'#FFC23D',
+    label:'Plataforma web · Inscripciones y agenda', year:'2026',
+    img:'assets/img/nata-home.jpg', chip:'Web pública · en vivo',
+    live:'https://project-natacion.vercel.app',
+    scene:{ img:'assets/img/nata-full.jpg', url:'project-natacion.vercel.app', notes:[
+      ['Portada con agua animada','Títulos que emergen del agua y los datos clave a la vista.'],
+      ['Un carril por etapa','Bebés, niños y adultos: cada programa con edad, nivel y duración.'],
+      ['Modalidad y piscina','Privada, semiprivada o en grupo, en la piscina que quede más cerca.'],
+      ['Tarifas y contacto','Paquetes de 6 a 24 clases, eventos con salvavidas y contacto directo.'] ] },
+    problem:'Un instructor de natación independiente que lo coordina todo por WhatsApp: horarios en varias piscinas, paquetes de clases contados a mano, pagos parciales y padres pidiendo cupo a toda hora.',
+    problem2:'Sin un registro claro, una clase descontada dos veces o un horario cruzado le cuesta la confianza de una familia.',
+    solution:'Una web comercial que explica programas, modalidades y tarifas, con una inscripción guiada en 9 pasos. Detrás, un panel donde el instructor aprueba solicitudes, arma su calendario y lleva paquetes y pagos.',
+    solution2:'Textos, fotos, precios y políticas se editan desde el panel, en español y en inglés, sin tocar código.',
+    feats:[
+      ['Inscripción en 9 pasos','Varios alumnos por solicitud; el precio se calcula en el servidor, nunca en el navegador.'],
+      ['Calendario sin cruces','Vista de día, semana y mes, clases semanales y bloqueos, sin solapamientos.'],
+      ['Paquetes de clases','Cada clase completada descuenta una sola vez del paquete, aunque se marque dos veces.'],
+      ['Avisos honestos','Cada notificación guarda su estado real: nunca se marca como enviada si no salió.'],
+      ['Consentimiento firmado','Cada política se acepta con nombre escrito, versión y fecha; datos borrables a petición.'],
+      ['Seguridad revisada','Contraseñas con Argon2id, sesiones protegidas, CSP y auditoría OWASP.']
+    ],
+    demo:{ kind:'nata', title:'Doce clases son doce, ni una más.', text:'Al completar una clase, el paquete del alumno descuenta una. Si alguien la marca dos veces, un registro único en PostgreSQL impide el segundo descuento.' },
+    tech:['Next.js 16','React 19','TypeScript','PostgreSQL','Prisma 7','Zod 4','Tailwind CSS 4','Argon2id','Nodemailer','Vercel']
+  },
+  {
     id:'rv', name:'Simulador RV', type:'Capacitación en realidad virtual',
     theme:{ bg:'#0E0F11', fg:'#EEEEEC', mu:'#9A9C9F', ac:'#FF7A1A', ln:'#23252A' }, on:'#111', solid:'#FF7A1A',
     label:'Realidad virtual · Seguridad industrial', year:'2026',
@@ -170,6 +196,10 @@ const demoHTML = {
   },
   resto: () => `<div class="kb" id="kb">${[['En espera','w'],['Preparando','p'],['Listo','r'],['Entregado','d']].map(([t,k])=>`<div class="kb-col" data-k="${k}"><h4>${t}<i>0</i></h4></div>`).join('')}</div>
     <div class="kb-toast" id="kbToast">Mesa 7 pide la cuenta</div>`,
+  nata: () => `<div class="nt">
+    <div class="nt-week">${[['Lun','4:00 pm'],['Mié','4:00 pm'],['Vie','4:00 pm'],['Lun','4:00 pm'],['Mié','4:00 pm']].map(([d,h],i)=>`<div class="nt-row" data-i="${i}"><span class="nt-day">${d}<small>${h}</small></span><span class="nt-who">Sofía · Niños principiantes</span><span class="nt-st">Programada</span></div>`).join('')}</div>
+    <div class="nt-pack"><small>Paquete 12 clases</small><b id="ntLeft">12</b><span>clases restantes</span><div class="nt-dots" id="ntDots">${'<i></i>'.repeat(12)}</div></div>
+    <div class="nt-log" id="ntLog">Agenda de la semana</div></div>`,
   rv: () => `<div class="rv"><ol class="rv-list" id="rvList">${['Colocarse el EPP completo','Señalizar y delimitar la zona','Abrir el interruptor principal','Bloquear con candado y tarjeta','Verificar ausencia de tensión','Ajustar el borne flojo de C1'].map(s=>`<li><i></i>${s}</li>`).join('')}</ol>
     <div class="rv-side"><div class="rv-box" id="rvBox">ANALIZADOR DE RED<br>C1 8,1 A<br>C2 5,8 A<br>C3 14,2 A<br>V 120 V</div>
     <div class="rv-score" id="rvScore"><b id="rvPts">0</b><span id="rvTime">Tiempo 00:00</span></div></div></div>`
@@ -386,6 +416,31 @@ const demos = {
       await sleep(1500);
     }
   },
+  async nata(el, alive) {
+    const rows = $$('.nt-row', el), dots = $$('#ntDots i', el), left = $('#ntLeft', el), log = $('#ntLog', el);
+    while (alive()) {
+      rows.forEach(r => { r.className = 'nt-row'; $('.nt-st', r).textContent = 'Programada'; });
+      dots.forEach(d => d.className = ''); left.textContent = '12'; log.className = 'nt-log'; log.textContent = 'Agenda de la semana';
+      let rest = 12;
+      await sleep(900);
+      for (let i = 0; i < rows.length && alive(); i++) {
+        const r = rows[i];
+        r.classList.add('now'); await sleep(700);
+        r.classList.remove('now'); r.classList.add('done'); $('.nt-st', r).textContent = 'Completada';
+        rest--; dots[11 - rest].className = 'used'; left.textContent = rest;
+        left.classList.add('tick'); setTimeout(() => left.classList.remove('tick'), 300);
+        log.className = 'nt-log'; log.textContent = `Clase ${12 - rest} completada · el paquete descuenta 1`;
+        await sleep(900);
+        if (i === 2 && alive()) {
+          r.classList.add('again'); log.className = 'nt-log warn';
+          log.textContent = 'Se marcó otra vez la misma clase → ya registrada, no se descuenta';
+          await sleep(1900); r.classList.remove('again');
+        }
+      }
+      log.className = 'nt-log ok'; log.textContent = `${12 - rest} clases dadas, ${12 - rest} descontadas. Quedan ${rest}.`;
+      await sleep(3000);
+    }
+  },
   async rv(el, alive) {
     const li = $$('#rvList li', el), pts = $('#rvPts', el), time = $('#rvTime', el), sc = $('#rvScore', el), box = $('#rvBox', el);
     while (alive()) {
@@ -463,6 +518,9 @@ if (hasGsap) {
       .to(img, { y: () => -(img.offsetHeight - view.offsetHeight), duration: .78 }, .22);
     img.complete ? ScrollTrigger.refresh() : img.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
   });
+  // Recalcular cuando todo terminó de cargar: las alturas de las escenas dependen de sus imágenes y de las fuentes.
+  addEventListener('load', () => ScrollTrigger.refresh());
+  if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
 }
 
 /* ---------- LOADER + HERO INTRO ---------- */
