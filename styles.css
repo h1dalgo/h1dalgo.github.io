@@ -364,3 +364,5 @@ html.has-cursor body,html.has-cursor a,html.has-cursor button{cursor:none}
   .nt-row{grid-template-columns:auto 1fr}
   .nt-row .nt-st{justify-self:end}
 }
+/* Página corta: en el teléfono se amplía para que se lea y tenga recorrido */
+@media (max-width:760px){#padel .scene.is-anim .scene-long{width:190%;max-width:none}}

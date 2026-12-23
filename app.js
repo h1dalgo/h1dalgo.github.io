@@ -40,13 +40,13 @@ const PROJECTS = [
     id:'padel', name:'Padel Haus Club', type:'Reservas y torneos',
     theme:{ bg:'#0B0E0D', fg:'#EEF0EF', mu:'#93A09A', ac:'#D7FF3F', ln:'#1E2523' }, on:'#0B0E0D', solid:'#D7FF3F',
     label:'Sistema de gestión · Web + IA', year:'2026',
-    img:'assets/img/padel-home.jpg', chip:'Página pública de torneos · en vivo',
+    img:'assets/img/padel-home.jpg?v=2', chip:'Página pública de torneos · en vivo',
     live:'https://padelhause.vercel.app/',
-    scene:{ img:'assets/img/padel-full.jpg', url:'padelhause.vercel.app', notes:[
+    scene:{ img:'assets/img/padel-full.jpg?v=2', url:'padelhause.vercel.app', notes:[
       ['Portada del club','Torneos, inscripción y resultados en vivo, sin crear cuenta.'],
-      ['Cifras en tiempo real','Torneos, parejas inscritas y partidos jugados, salen de la base de datos.'],
+      ['Marcador en vivo','El árbitro anota desde su pantalla y el público sigue el partido.'],
       ['Inscripción en un minuto','Una sola persona inscribe a la pareja desde el teléfono.'],
-      ['Resultados públicos','Cuadros e historial abiertos para que todos sigan el torneo.'] ] },
+      ['Torneos en juego','Cuadros y horarios abiertos para que todos sigan el torneo.'] ] },
     problem:'Un club de pádel con 3 pistas que manejaba reservas, pagos y torneos por WhatsApp y a mano: choques de horario, cobros sin registrar y torneos en hojas sueltas.',
     problem2:'Con tarifas distintas según la hora y pagos en dólares y bolívares, cada error costaba dinero.',
     solution:'Un sistema web de gestión donde el personal ve la agenda de las pistas, registra clientes y pagos, cierra caja y organiza torneos completos con su página pública.',
@@ -56,7 +56,7 @@ const PROJECTS = [
       ['Tarifas por franja','El precio se calcula solo según la hora de inicio y la duración.'],
       ['Pagos en USD y Bs','Con tasa del día, abonos, confirmación automática al 50 % y cierre de caja.'],
       ['Torneos completos','Categorías, cuadros con cabezas de serie, grupos, liga y super tie-break.'],
-      ['Página pública del torneo','Los jugadores siguen cuadros y resultados desde su teléfono.'],
+      ['Marcador en vivo','El árbitro anota los puntos y el público los sigue en la página del torneo.'],
       ['Roles y seguridad','Gerencia y recepción con permisos distintos.']
     ],
     demo:{ kind:'padel', title:'Dos personas, el mismo turno, el mismo segundo.', text:'Recepción y el agente de WhatsApp intentan reservar la misma pista a la vez. Una restricción de exclusión en PostgreSQL deja pasar solo una. Una prueba automática lo comprueba con 10 solicitudes simultáneas.' },
@@ -515,7 +515,7 @@ if (hasGsap) {
       } } });
     tl.fromTo(frame, { scale: .62, rotateX: 24, yPercent: 14, borderRadius: 32 }, { scale: 1, rotateX: 0, yPercent: 0, borderRadius: 16, duration: .22, ease: 'power2.out' })
       .fromTo($('.scene-notes', sc), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .08 }, .12)
-      .to(img, { y: () => -(img.offsetHeight - view.offsetHeight), duration: .78 }, .22);
+      .to(img, { y: () => -Math.max(0, img.offsetHeight - view.offsetHeight), duration: .78 }, .22);
     img.complete ? ScrollTrigger.refresh() : img.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
   });
   // Recalcular cuando todo terminó de cargar: las alturas de las escenas dependen de sus imágenes y de las fuentes.
