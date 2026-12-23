@@ -41,8 +41,8 @@ const PROJECTS = [
     theme:{ bg:'#0B0E0D', fg:'#EEF0EF', mu:'#93A09A', ac:'#D7FF3F', ln:'#1E2523' }, on:'#0B0E0D', solid:'#D7FF3F',
     label:'Sistema de gestión · Web + IA', year:'2026',
     img:'assets/img/padel-home.jpg', chip:'Página pública de torneos · en vivo',
-    live:'https://padel-haus.onrender.com/torneos',
-    scene:{ img:'assets/img/padel-full.jpg', url:'padel-haus.onrender.com', notes:[
+    live:'https://padelhause.vercel.app/',
+    scene:{ img:'assets/img/padel-full.jpg', url:'padelhause.vercel.app', notes:[
       ['Portada del club','Torneos, inscripción y resultados en vivo, sin crear cuenta.'],
       ['Cifras en tiempo real','Torneos, parejas inscritas y partidos jugados, salen de la base de datos.'],
       ['Inscripción en un minuto','Una sola persona inscribe a la pareja desde el teléfono.'],
@@ -60,7 +60,7 @@ const PROJECTS = [
       ['Roles y seguridad','Gerencia y recepción con permisos distintos.']
     ],
     demo:{ kind:'padel', title:'Dos personas, el mismo turno, el mismo segundo.', text:'Recepción y el agente de WhatsApp intentan reservar la misma pista a la vez. Una restricción de exclusión en PostgreSQL deja pasar solo una. Una prueba automática lo comprueba con 10 solicitudes simultáneas.' },
-    tech:['Next.js 15','React','TypeScript','PostgreSQL','Prisma','Tailwind CSS','Vitest','n8n (agente IA)','Render']
+    tech:['Next.js 15','React','TypeScript','PostgreSQL','Prisma','Tailwind CSS','Vitest','n8n (agente IA)','Vercel']
   },
   {
     id:'resto', name:'Sistema para restaurantes', type:'Pedidos en tiempo real',
